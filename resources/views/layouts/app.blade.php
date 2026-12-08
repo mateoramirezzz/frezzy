@@ -14,6 +14,10 @@
         </a>
         <button class="menu-toggle navbar-toggler" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
         <nav id="nav" aria-label="Navegación principal">
+            <span id="systemStatus" class="system-status checking" role="status" aria-live="polite">
+                <span class="system-status-dot"></span>
+                <span class="system-status-text">Verificando sistema...</span>
+            </span>
             <a href="{{ route('home') }}" @class(['nav-link', 'active' => request()->routeIs('home')]) @if(request()->routeIs('home')) aria-current="page" @endif>Inicio</a>
             <a href="{{ route('products') }}" @class(['nav-link', 'active' => request()->routeIs('products')]) @if(request()->routeIs('products')) aria-current="page" @endif>Productos</a>
             <a href="{{ route('about') }}" @class(['nav-link', 'active' => request()->routeIs('about')]) @if(request()->routeIs('about')) aria-current="page" @endif>Nosotros</a>
@@ -47,6 +51,26 @@
             nav.classList.remove('open');
             menuToggle.setAttribute('aria-expanded', 'false');
         }));
+
+        const systemStatus = document.getElementById('systemStatus');
+        const systemStatusText = systemStatus?.querySelector('.system-status-text');
+
+        async function checkSystemStatus() {
+            if (!systemStatus || !systemStatusText) return;
+
+            try {
+                const response = await fetch('{{ route("home") }}', { cache: 'no-store' });
+                if (!response.ok) throw new Error();
+                systemStatus.className = 'system-status online';
+                systemStatusText.textContent = 'Sistema iniciado';
+            } catch {
+                systemStatus.className = 'system-status offline';
+                systemStatusText.textContent = 'Sistema detenido';
+            }
+        }
+
+        checkSystemStatus();
+        setInterval(checkSystemStatus, 10000);
     </script>
 </body>
 </html>

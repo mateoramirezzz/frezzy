@@ -27,6 +27,29 @@ Abre http://127.0.0.1:8000. No ejecutes migraciones ni necesitas configurar SQLi
 
 Si ya existe un archivo `.env`, conserva su configuración y asegúrate de usar `SESSION_DRIVER=file`, `CACHE_STORE=file` y `QUEUE_CONNECTION=sync`.
 
+## Publicar en Railway
+
+La aplicación es Laravel y no se puede ejecutar directamente desde GitHub Pages. Para publicarla en Railway:
+
+1. Sube el proyecto a GitHub y crea un proyecto en Railway conectado a ese repositorio y rama. Railway detectará el `Dockerfile` de la raíz.
+2. En las variables del servicio configura:
+
+   ```text
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_KEY=<clave generada>
+   APP_URL=https://<dominio-publico-de-railway>
+   LOG_CHANNEL=stderr
+   SESSION_DRIVER=file
+   CACHE_STORE=file
+   QUEUE_CONNECTION=sync
+   ```
+
+   Genera la clave localmente con `php artisan key:generate --show` y copia el resultado a `APP_KEY` en Railway. No la publiques en Git ni la compartas.
+3. Genera un dominio público para el servicio y configura la comprobación de salud con la ruta `/up`.
+
+No hace falta agregar una base de datos ni ejecutar migraciones. El formulario de pedido prepara el pedido en el navegador; todavía no lo envía ni lo guarda en el servidor.
+
 ## Páginas
 
 - `/` — Inicio.

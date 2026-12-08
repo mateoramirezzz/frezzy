@@ -15,7 +15,7 @@
         </div>
         <div class="hero-art">
             <figure class="hero-photo">
-                <img src="{{ asset('images/ice-cubes-water.jpg') }}" alt="Cubos de hielo en un vaso con agua; imagen ilustrativa." fetchpriority="high">
+                <img src="{{ asset('images/ice-cubes-water.jpg') }}" width="50" height="50" alt="Cubos de hielo en un vaso con agua; imagen ilustrativa." fetchpriority="high">
                 <figcaption class="photo-credit">Foto: Cleiton Andrade · Wikimedia Commons · CC0</figcaption>
             </figure>
         </div>

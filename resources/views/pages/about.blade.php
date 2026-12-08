@@ -6,7 +6,7 @@
     <section class="about section about-page">
         <div class="about-visual">
             <figure class="about-photo">
-                <img src="{{ asset('images/ice-cubes-glass.jpg') }}" alt="Cubos de hielo dentro de un vaso; imagen ilustrativa." loading="lazy">
+                <img src="{{ asset('images/ice-cubes-glass.jpg') }}" width="100" height="50" alt="Cubos de hielo dentro de un vaso; imagen ilustrativa." loading="lazy">
                 <figcaption class="photo-credit">Foto: Nattu · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
             </figure>
         </div>
